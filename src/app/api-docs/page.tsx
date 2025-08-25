@@ -142,3 +142,186 @@ export default function APIDocsPage() {
           </CardContent>
         </Card>
 
+        {/* Base URL */}
+        <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+          <CardHeader className="px-6 py-4">
+            <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+              Base URL
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="px-6 py-4">
+            <div className="flex items-center justify-between p-4 bg-neutral-50 dark:bg-neutral-900 rounded-lg border">
+              <code className="text-sm font-mono text-neutral-700 dark:text-neutral-300">
+                http://localhost:3000
+              </code>
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => copyToClipboard("http://localhost:3000")}
+              >
+                <Copy className="h-4 w-4" />
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Endpoints */}
+        <div className="space-y-6">
+          <h2 className="text-2xl font-semibold text-neutral-900 dark:text-neutral-100">
+            Available Endpoints
+          </h2>
+          
+          <div className="grid grid-cols-1 gap-6">
+            {endpoints.map((endpoint) => (
+              <Card key={endpoint.path} className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+                <CardHeader className="px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <div className={`h-10 w-10 rounded-lg ${endpoint.color} flex items-center justify-center`}>
+                        <endpoint.icon className="h-5 w-5 text-white" />
+                      </div>
+                      <div>
+                        <div className="flex items-center space-x-3">
+                          <Badge variant="outline" className="text-green-700 border-green-300 bg-green-100 dark:text-green-300 dark:border-green-600 dark:bg-green-900/50">
+                            {endpoint.method}
+                          </Badge>
+                          <code className="text-sm font-mono text-neutral-700 dark:text-neutral-300">
+                            {endpoint.path}
+                          </code>
+                        </div>
+                        <p className="text-sm text-muted-foreground mt-1">
+                          {endpoint.description}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex space-x-2">
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => copyToClipboard(`http://localhost:3000${endpoint.path}`)}
+                      >
+                        <Copy className="h-4 w-4 mr-2" />
+                        Copy URL
+                      </Button>
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        onClick={() => testEndpoint(endpoint.path)}
+                      >
+                        <ExternalLink className="h-4 w-4 mr-2" />
+                        Test
+                      </Button>
+                    </div>
+                  </div>
+                </CardHeader>
+                <CardContent className="px-6 py-4">
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-medium text-neutral-900 dark:text-neutral-100 mb-2">
+                        Example Response
+                      </h4>
+                      <div className="bg-neutral-50 dark:bg-neutral-900 rounded-lg p-4 overflow-x-auto">
+                        <pre className="text-sm text-neutral-700 dark:text-neutral-300">
+                          {JSON.stringify(endpoint.example, null, 2)}
+                        </pre>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+
+        {/* Data Structure Details */}
+        <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+          <CardHeader className="px-6 py-4">
+            <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+              Data Structure Details
+            </CardTitle>
+            <p className="text-sm text-muted-foreground">
+              Key data fields and their descriptions across all endpoints
+            </p>
+          </CardHeader>
+          <CardContent className="px-6 py-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-4">
+                <h4 className="font-medium text-neutral-900 dark:text-neutral-100">Performance Metrics</h4>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <code className="text-purple-600 dark:text-purple-400">latency</code>
+                    <span className="text-muted-foreground">Response time in milliseconds (~300ms)</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <code className="text-purple-600 dark:text-purple-400">requests</code>
+                    <span className="text-muted-foreground">Total requests processed</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <code className="text-purple-600 dark:text-purple-400">errors</code>
+                    <span className="text-muted-foreground">Error rate percentage</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <code className="text-purple-600 dark:text-purple-400">cpuUsage</code>
+                    <span className="text-muted-foreground">CPU utilization percentage (~65%)</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <code className="text-purple-600 dark:text-purple-400">gpuUsage</code>
+                    <span className="text-muted-foreground">GPU utilization percentage (~65%)</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <code className="text-purple-600 dark:text-purple-400">uptime</code>
+                    <span className="text-muted-foreground">System uptime percentage</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <h4 className="font-medium text-neutral-900 dark:text-neutral-100">Cost Metrics</h4>
+                <div className="space-y-2 text-sm">
+                  <div className="flex justify-between">
+                    <code className="text-green-600 dark:text-green-400">totalCost</code>
+                    <span className="text-muted-foreground">Monthly cost in USD</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <code className="text-green-600 dark:text-green-400">costPerTokenOur</code>
+                    <span className="text-muted-foreground">DecentAI cost per 1K tokens</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <code className="text-green-600 dark:text-green-400">costPerTokenOpenAI</code>
+                    <span className="text-muted-foreground">OpenAI cost per 1K tokens</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <code className="text-green-600 dark:text-green-400">energyConsumption</code>
+                    <span className="text-muted-foreground">Energy usage in kWh</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <code className="text-green-600 dark:text-green-400">instanceUsageHours</code>
+                    <span className="text-muted-foreground">Compute instance hours</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Usage Examples */}
+        <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+          <CardHeader className="px-6 py-4">
+            <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+              Usage Examples
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="px-6 py-4">
+            <div className="space-y-6">
+              <div>
+                <h4 className="font-medium text-neutral-900 dark:text-neutral-100 mb-2">JavaScript/Fetch</h4>
+                <div className="bg-neutral-50 dark:bg-neutral-900 rounded-lg p-4 overflow-x-auto">
+                  <pre className="text-sm text-neutral-700 dark:text-neutral-300">
+{`// Fetch performance metrics
+const response = await fetch('http://localhost:3000/api/metrics/performance')
+const data = await response.json()
+console.log('Current latency:', data.current.latency + 'ms')`}
+                  </pre>
+                </div>
+              </div>
+
