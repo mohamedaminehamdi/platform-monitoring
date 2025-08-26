@@ -325,3 +325,31 @@ console.log('Current latency:', data.current.latency + 'ms')`}
                 </div>
               </div>
 
+              <div>
+                <h4 className="font-medium text-neutral-900 dark:text-neutral-100 mb-2">cURL</h4>
+                <div className="bg-neutral-50 dark:bg-neutral-900 rounded-lg p-4 overflow-x-auto">
+                  <pre className="text-sm text-neutral-700 dark:text-neutral-300">
+{`curl -X GET http://localhost:3000/api/metrics/cost | jq '.current'`}
+                  </pre>
+                </div>
+              </div>
+
+              <div>
+                <h4 className="font-medium text-neutral-900 dark:text-neutral-100 mb-2">Python</h4>
+                <div className="bg-neutral-50 dark:bg-neutral-900 rounded-lg p-4 overflow-x-auto">
+                  <pre className="text-sm text-neutral-700 dark:text-neutral-300">
+{`import requests
+
+response = requests.get('http://localhost:3000/api/metrics/benchmarks')
+data = response.json()
+print(f"Cost savings: {data['summary']['costSavings']}%")`}
+                  </pre>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </DashboardLayout>
+  )
+}
