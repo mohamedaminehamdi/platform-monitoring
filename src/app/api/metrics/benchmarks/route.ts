@@ -111,3 +111,47 @@ export async function GET() {
     }
   ]
 
+  // Round the dynamic values to appropriate precision
+  const benchmarks = baseBenchmarks.map(benchmark => ({
+    ...benchmark,
+    accuracy: Math.round(benchmark.accuracy * 10) / 10,
+    latency: Math.round(benchmark.latency),
+    costPerToken: Math.round(benchmark.costPerToken * 10000) / 10000,
+    performanceVsOpenAI: Math.round(benchmark.performanceVsOpenAI * 10) / 10,
+    memoryUsage: Math.round(benchmark.memoryUsage * 10) / 10
+  }))
+
+  // Calculate summary statistics
+  const decentAIModels = benchmarks.filter(b => b.provider === "DecentAI")
+  const competitorModels = benchmarks.filter(b => b.provider !== "DecentAI")
+
+  const summary = {
+    totalModels: benchmarks.length,
+    decentAIModels: decentAIModels.length,
+    competitorModels: competitorModels.length,
+    averagePerformance: {
+      decentAI: Math.round(decentAIModels.reduce((sum, m) => sum + m.performanceVsOpenAI, 0) / decentAIModels.length * 10) / 10,
+      competitors: Math.round(competitorModels.reduce((sum, m) => sum + m.performanceVsOpenAI, 0) / competitorModels.length * 10) / 10
+    },
+    averageLatency: {
+      decentAI: Math.round(decentAIModels.reduce((sum, m) => sum + m.latency, 0) / decentAIModels.length),
+      competitors: Math.round(competitorModels.reduce((sum, m) => sum + m.latency, 0) / competitorModels.length)
+    },
+    averageCost: {
+      decentAI: Math.round(decentAIModels.reduce((sum, m) => sum + m.costPerToken, 0) / decentAIModels.length * 10000) / 10000,
+      competitors: Math.round(competitorModels.reduce((sum, m) => sum + m.costPerToken, 0) / competitorModels.length * 10000) / 10000
+    },
+    costSavings: 0, // Will be calculated below
+    performanceImprovement: 0 // Will be calculated below
+  }
+
+  // Calculate savings and improvement percentages
+  summary.costSavings = Math.round(((summary.averageCost.competitors - summary.averageCost.decentAI) / summary.averageCost.competitors) * 100 * 10) / 10
+  summary.performanceImprovement = Math.round((summary.averagePerformance.decentAI - summary.averagePerformance.competitors) * 10) / 10
+
+  // Generate performance trends over time (last 30 days)
+  const performanceTrends = []
+  for (let i = 29; i >= 0; i--) {
+    const date = new Date(currentTime.getTime() - i * 24 * 60 * 60 * 1000)
+    const dailyVariation = 0.98 + Math.random() * 0.04 // ±2% daily variation
+    
