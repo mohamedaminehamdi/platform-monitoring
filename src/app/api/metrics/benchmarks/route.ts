@@ -155,3 +155,91 @@ export async function GET() {
     const date = new Date(currentTime.getTime() - i * 24 * 60 * 60 * 1000)
     const dailyVariation = 0.98 + Math.random() * 0.04 // ±2% daily variation
     
+    performanceTrends.push({
+      date: date.toISOString().split('T')[0],
+      averageAccuracy: Math.round(summary.averagePerformance.decentAI * dailyVariation * 10) / 10,
+      averageLatency: Math.round(summary.averageLatency.decentAI * (2 - dailyVariation)), // Inverse for latency
+      throughputScore: Math.round((100 + (Math.random() - 0.5) * 10) * 10) / 10,
+      efficiencyRating: Math.round((95 + Math.random() * 8) * 10) / 10
+    })
+  }
+
+  // Category breakdown
+  const categoryBreakdown = benchmarks.reduce((acc, benchmark) => {
+    if (!acc[benchmark.category]) {
+      acc[benchmark.category] = {
+        total: 0,
+        decentAI: 0,
+        averagePerformance: 0,
+        averageCost: 0,
+        models: []
+      }
+    }
+    acc[benchmark.category].total++
+    if (benchmark.provider === "DecentAI") {
+      acc[benchmark.category].decentAI++
+    }
+    acc[benchmark.category].models.push(benchmark)
+    return acc
+  }, {} as any)
+
+  // Calculate category averages
+  Object.keys(categoryBreakdown).forEach(category => {
+    const models = categoryBreakdown[category].models
+    categoryBreakdown[category].averagePerformance = Math.round(
+      models.reduce((sum: number, m: any) => sum + m.performanceVsOpenAI, 0) / models.length * 10
+    ) / 10
+    categoryBreakdown[category].averageCost = Math.round(
+      models.reduce((sum: number, m: any) => sum + m.costPerToken, 0) / models.length * 10000
+    ) / 10000
+  })
+
+  const benchmarkData = {
+    benchmarks,
+    summary,
+    trends: performanceTrends,
+    categoryBreakdown,
+    leaderboard: {
+      highestAccuracy: benchmarks.reduce((prev, current) => prev.accuracy > current.accuracy ? prev : current),
+      lowestLatency: benchmarks.reduce((prev, current) => prev.latency < current.latency ? prev : current),
+      bestValue: benchmarks.reduce((prev, current) => 
+        (prev.performanceVsOpenAI / prev.costPerToken) > (current.performanceVsOpenAI / current.costPerToken) ? prev : current
+      ),
+      mostEfficient: benchmarks.reduce((prev, current) => 
+        (prev.throughput / prev.powerConsumption) > (current.throughput / current.powerConsumption) ? prev : current
+      )
+    },
+    insights: [
+      {
+        title: "Performance Leadership",
+        description: `DecentAI models show ${summary.performanceImprovement}% better performance on average`,
+        impact: "positive",
+        metric: "performance",
+        value: summary.performanceImprovement
+      },
+      {
+        title: "Cost Efficiency",
+        description: `Average cost savings of ${summary.costSavings}% compared to industry standards`,
+        impact: "positive",
+        metric: "cost",
+        value: summary.costSavings
+      },
+      {
+        title: "Latency Optimization",
+        description: `${summary.averageLatency.competitors - summary.averageLatency.decentAI}ms faster response times on average`,
+        impact: "positive",
+        metric: "latency",
+        value: summary.averageLatency.competitors - summary.averageLatency.decentAI
+      }
+    ],
+    metadata: {
+      lastUpdated: currentTime.toISOString(),
+      benchmarkSuite: "DecentAI Standard Evaluation",
+      testEnvironment: "production",
+      dataPoints: benchmarks.length,
+      evaluationPeriod: "30 days"
+    }
+  }
+
+  return NextResponse.json(benchmarkData)
+}
