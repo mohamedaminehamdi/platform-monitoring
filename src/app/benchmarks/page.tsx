@@ -253,3 +253,154 @@ export default function BenchmarksPage() {
                   />
                 </div>
                 
+                <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+                  <SelectTrigger className="w-full sm:w-48">
+                    <SelectValue placeholder="Category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Categories</SelectItem>
+                    <SelectItem value="Large Language Model">LLM</SelectItem>
+                    <SelectItem value="Multimodal">Multimodal</SelectItem>
+                    <SelectItem value="Open Source">Open Source</SelectItem>
+                  </SelectContent>
+                </Select>
+                
+                <Select value={providerFilter} onValueChange={setProviderFilter}>
+                  <SelectTrigger className="w-full sm:w-48">
+                    <SelectValue placeholder="Provider" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Providers</SelectItem>
+                    <SelectItem value="DecentAI">DecentAI</SelectItem>
+                    <SelectItem value="OpenAI">OpenAI</SelectItem>
+                    <SelectItem value="Anthropic">Anthropic</SelectItem>
+                    <SelectItem value="Google">Google</SelectItem>
+                    <SelectItem value="Meta">Meta</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Benchmark Table */}
+        <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+          <CardHeader className="px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+            <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+              Model Performance Comparison
+            </CardTitle>
+            <p className="text-sm text-muted-foreground">
+              Comprehensive benchmark results across different AI models
+            </p>
+          </CardHeader>
+          <CardContent className="p-0">
+            <div className="overflow-x-auto">
+              <Table>
+                <TableHeader className="sticky top-0 bg-white dark:bg-neutral-950 shadow-sm z-10">
+                  <TableRow className="border-b border-neutral-200 dark:border-neutral-800">
+                    <TableHead 
+                      className="cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-900 px-6 py-4"
+                      onClick={() => handleSort('modelName')}
+                    >
+                      <div className="flex items-center space-x-1">
+                        <span className="font-medium text-neutral-700 dark:text-neutral-300">Model Name</span>
+                        {getSortIcon('modelName')}
+                      </div>
+                    </TableHead>
+                    <TableHead 
+                      className="cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-900 px-4 py-4 text-right"
+                      onClick={() => handleSort('accuracy')}
+                    >
+                      <div className="flex items-center justify-end space-x-1">
+                        <span className="font-medium text-neutral-700 dark:text-neutral-300">Accuracy (%)</span>
+                        {getSortIcon('accuracy')}
+                      </div>
+                    </TableHead>
+                    <TableHead 
+                      className="cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-900 px-4 py-4 text-right"
+                      onClick={() => handleSort('latency')}
+                    >
+                      <div className="flex items-center justify-end space-x-1">
+                        <span className="font-medium text-neutral-700 dark:text-neutral-300">Latency (ms)</span>
+                        {getSortIcon('latency')}
+                      </div>
+                    </TableHead>
+                    <TableHead 
+                      className="cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-900 px-4 py-4 text-right"
+                      onClick={() => handleSort('costPerToken')}
+                    >
+                      <div className="flex items-center justify-end space-x-1">
+                        <span className="font-medium text-neutral-700 dark:text-neutral-300">Cost per Token ($)</span>
+                        {getSortIcon('costPerToken')}
+                      </div>
+                    </TableHead>
+                    <TableHead 
+                      className="cursor-pointer hover:bg-neutral-50 dark:hover:bg-neutral-900 px-6 py-4 text-right"
+                      onClick={() => handleSort('performanceVsOpenAI')}
+                    >
+                      <div className="flex items-center justify-end space-x-1">
+                        <span className="font-medium text-neutral-700 dark:text-neutral-300">Performance vs OpenAI (%)</span>
+                        {getSortIcon('performanceVsOpenAI')}
+                      </div>
+                    </TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {filteredAndSortedData.map((model, index) => (
+                    <TableRow 
+                      key={model.id}
+                      className={`
+                        border-b border-neutral-200 dark:border-neutral-800 
+                        table-row-hover
+                        ${index % 2 === 0 ? 'bg-white dark:bg-neutral-950' : 'bg-neutral-50 dark:bg-neutral-900/50'}
+                      `}
+                    >
+                      <TableCell className="px-6 py-4">
+                        <div>
+                          <p className="font-medium text-neutral-900 dark:text-neutral-100">
+                            {model.modelName}
+                          </p>
+                          <p className="text-sm text-muted-foreground">
+                            {model.category} • {model.provider}
+                          </p>
+                        </div>
+                      </TableCell>
+                      <TableCell className="px-4 py-4 text-right">
+                        <span className="font-medium text-neutral-900 dark:text-neutral-100">
+                          {model.accuracy.toFixed(1)}%
+                        </span>
+                      </TableCell>
+                      <TableCell className="px-4 py-4 text-right">
+                        <span className="font-medium text-neutral-900 dark:text-neutral-100">
+                          {model.latency}ms
+                        </span>
+                      </TableCell>
+                      <TableCell className="px-4 py-4 text-right">
+                        <span className="font-medium text-neutral-900 dark:text-neutral-100">
+                          ${model.costPerToken.toFixed(4)}
+                        </span>
+                      </TableCell>
+                      <TableCell className="px-6 py-4 text-right">
+                        <div className="flex items-center justify-end space-x-2">
+                          {getPerformanceIcon(model.performanceVsOpenAI)}
+                          <span className={`font-medium ${getPerformanceColor(model.performanceVsOpenAI)}`}>
+                            {model.performanceVsOpenAI.toFixed(1)}%
+                          </span>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Results Summary */}
+        <div className="text-center text-sm text-muted-foreground">
+          Showing {filteredAndSortedData.length} of {benchmarkData.length} models
+        </div>
+      </div>
+    </DashboardLayout>
+  )
+}
