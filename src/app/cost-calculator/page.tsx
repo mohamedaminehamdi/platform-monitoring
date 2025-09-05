@@ -119,3 +119,178 @@ export default function CostCalculatorPage() {
             </h2>
           </div>
 
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Input Form */}
+            <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+              <CardHeader className="px-6 py-4">
+                <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                  Configure Your Workload
+                </CardTitle>
+                <p className="text-sm text-muted-foreground">
+                  Enter your resource requirements to get a detailed cost estimate
+                </p>
+              </CardHeader>
+              <CardContent className="px-6 py-4">
+                <div className="space-y-6">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="gpuCount">GPU Count</Label>
+                      <Input
+                        id="gpuCount"
+                        type="number"
+                        value={customUsage.gpuCount}
+                        onChange={(e) => handleCustomUsageChange('gpuCount', e.target.value)}
+                        min="0"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="gpuHours">GPU Hours</Label>
+                      <Input
+                        id="gpuHours"
+                        type="number"
+                        value={customUsage.gpuHours}
+                        onChange={(e) => handleCustomUsageChange('gpuHours', e.target.value)}
+                        min="0"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="cpuHours">CPU Hours</Label>
+                      <Input
+                        id="cpuHours"
+                        type="number"
+                        value={customUsage.cpuHours}
+                        onChange={(e) => handleCustomUsageChange('cpuHours', e.target.value)}
+                        min="0"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="memoryGB">Memory (GB)</Label>
+                      <Input
+                        id="memoryGB"
+                        type="number"
+                        value={customUsage.memoryGB}
+                        onChange={(e) => handleCustomUsageChange('memoryGB', e.target.value)}
+                        min="0"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="storageGB">Storage (GB)</Label>
+                      <Input
+                        id="storageGB"
+                        type="number"
+                        value={customUsage.storageGB}
+                        onChange={(e) => handleCustomUsageChange('storageGB', e.target.value)}
+                        min="0"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="networkGB">Network (GB)</Label>
+                      <Input
+                        id="networkGB"
+                        type="number"
+                        value={customUsage.networkGB}
+                        onChange={(e) => handleCustomUsageChange('networkGB', e.target.value)}
+                        min="0"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="duration">Duration (hours)</Label>
+                      <Input
+                        id="duration"
+                        type="number"
+                        value={customUsage.duration}
+                        onChange={(e) => handleCustomUsageChange('duration', e.target.value)}
+                        min="1"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="tokensProcessed">Tokens Processed</Label>
+                      <Input
+                        id="tokensProcessed"
+                        type="number"
+                        value={customUsage.tokensProcessed}
+                        onChange={(e) => handleCustomUsageChange('tokensProcessed', e.target.value)}
+                        min="0"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Cost Result */}
+            <CostEstimationCard
+              title="Your Custom Estimate"
+              usage={customUsage}
+              showComparison={true}
+            />
+          </div>
+        </div>
+
+        {/* Token Cost Calculator */}
+        <div className="space-y-6">
+          <div className="flex items-center space-x-2">
+            <Zap className="h-5 w-5 text-purple-600" />
+            <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+              Token Cost Calculator
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* Token Input */}
+            <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+              <CardHeader className="px-6 py-4">
+                <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                  Token Pricing
+                </CardTitle>
+                <p className="text-sm text-muted-foreground">
+                  Compare token costs across different AI models
+                </p>
+              </CardHeader>
+              <CardContent className="px-6 py-4">
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="modelType">Model Type</Label>
+                    <Select 
+                      value={tokenCalculation.modelType} 
+                      onValueChange={(value: any) => setTokenCalculation(prev => ({ ...prev, modelType: value }))}
+                    >
+                      <SelectTrigger>
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="gpt4-turbo">GPT-4 Turbo</SelectItem>
+                        <SelectItem value="claude3-opus">Claude-3 Opus</SelectItem>
+                        <SelectItem value="gemini-pro">Gemini Pro</SelectItem>
+                        <SelectItem value="llama2-70b">LLaMA-2 70B</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="tokens">Number of Tokens</Label>
+                    <Input
+                      id="tokens"
+                      type="number"
+                      value={tokenCalculation.tokens}
+                      onChange={(e) => setTokenCalculation(prev => ({ 
+                        ...prev, 
+                        tokens: parseInt(e.target.value) || 0 
+                      }))}
+                      min="1"
+                      placeholder="100000"
+                    />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
