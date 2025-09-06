@@ -294,3 +294,114 @@ export default function CostCalculatorPage() {
               </CardContent>
             </Card>
 
+            {/* Token Cost Result */}
+            <TokenCostCard
+              modelType={tokenCalculation.modelType}
+              tokens={tokenCalculation.tokens}
+            />
+          </div>
+        </div>
+
+        {/* ROI Calculator */}
+        <div className="space-y-6">
+          <div className="flex items-center space-x-2">
+            <TrendingUp className="h-5 w-5 text-green-600" />
+            <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+              ROI Calculator
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            {/* ROI Input */}
+            <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+              <CardHeader className="px-6 py-4">
+                <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                  Current Costs
+                </CardTitle>
+                <p className="text-sm text-muted-foreground">
+                  Calculate your return on investment for switching to DecentAI
+                </p>
+              </CardHeader>
+              <CardContent className="px-6 py-4">
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="currentCost">Current Monthly AI Cost</Label>
+                    <Input
+                      id="currentCost"
+                      type="number"
+                      value={roiCalculation.currentMonthlyCost}
+                      onChange={(e) => setROICalculation(prev => ({ 
+                        ...prev, 
+                        currentMonthlyCost: parseFloat(e.target.value) || 0 
+                      }))}
+                      min="0"
+                      placeholder="5000"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <Label htmlFor="implementationCost">Implementation Cost (Optional)</Label>
+                    <Input
+                      id="implementationCost"
+                      type="number"
+                      value={roiCalculation.implementationCost}
+                      onChange={(e) => setROICalculation(prev => ({ 
+                        ...prev, 
+                        implementationCost: parseFloat(e.target.value) || 0 
+                      }))}
+                      min="0"
+                      placeholder="10000"
+                    />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* ROI Results */}
+            <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-950 dark:to-green-900 border-green-200 dark:border-green-800">
+              <CardHeader className="px-6 py-4">
+                <CardTitle className="text-lg font-semibold text-green-800 dark:text-green-200">
+                  ROI Analysis
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="px-6 py-4">
+                <div className="space-y-6">
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-green-800 dark:text-green-200">
+                      {roi.roi === Infinity ? '∞' : `${roi.roi.toFixed(0)}%`}
+                    </div>
+                    <p className="text-sm text-green-700 dark:text-green-300 mt-1">
+                      Annual ROI
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="text-center p-3 bg-green-100 dark:bg-green-900/50 rounded-lg">
+                      <p className="text-sm text-green-700 dark:text-green-300 font-medium">
+                        Monthly Savings
+                      </p>
+                      <p className="text-lg font-bold text-green-800 dark:text-green-200">
+                        {formatCurrency(roi.monthlySavings)}
+                      </p>
+                    </div>
+                    <div className="text-center p-3 bg-green-100 dark:bg-green-900/50 rounded-lg">
+                      <p className="text-sm text-green-700 dark:text-green-300 font-medium">
+                        Annual Savings
+                      </p>
+                      <p className="text-lg font-bold text-green-800 dark:text-green-200">
+                        {formatCurrency(roi.annualSavings)}
+                      </p>
+                    </div>
+                  </div>
+
+                  {roi.paybackPeriod > 0 && (
+                    <div className="text-center p-3 bg-green-100 dark:bg-green-900/50 rounded-lg">
+                      <p className="text-sm text-green-700 dark:text-green-300 font-medium">
+                        Payback Period
+                      </p>
+                      <p className="text-lg font-bold text-green-800 dark:text-green-200">
+                        {roi.paybackPeriod.toFixed(1)} months
+                      </p>
+                    </div>
+                  )}
+
