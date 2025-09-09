@@ -180,3 +180,100 @@ export default function CostsPage() {
           </Card>
         </div>
 
+        {/* Cost Savings Summary */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-950 dark:to-green-900 border-green-200 dark:border-green-800 rounded-xl">
+            <CardContent className="px-6 py-8 text-center">
+              <div className="space-y-3">
+                <div className="h-12 w-12 rounded-full bg-green-500 dark:bg-green-600 mx-auto flex items-center justify-center">
+                  <TrendingDown className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-green-800 dark:text-green-200">
+                    71.7%
+                  </p>
+                  <p className="text-sm text-green-700 dark:text-green-300">
+                    Average cost savings
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-blue-900 border-blue-200 dark:border-blue-800 rounded-xl">
+            <CardContent className="px-6 py-8 text-center">
+              <div className="space-y-3">
+                <div className="h-12 w-12 rounded-full bg-blue-500 dark:bg-blue-600 mx-auto flex items-center justify-center">
+                  <DollarSign className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-blue-800 dark:text-blue-200">
+                    $47,230
+                  </p>
+                  <p className="text-sm text-blue-700 dark:text-blue-300">
+                    Total saved this year
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-950 dark:to-purple-900 border-purple-200 dark:border-purple-800 rounded-xl">
+            <CardContent className="px-6 py-8 text-center">
+              <div className="space-y-3">
+                <div className="h-12 w-12 rounded-full bg-purple-500 dark:bg-purple-600 mx-auto flex items-center justify-center">
+                  <Activity className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-purple-800 dark:text-purple-200">
+                    98.2%
+                  </p>
+                  <p className="text-sm text-purple-700 dark:text-purple-300">
+                    Cost efficiency score
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Detailed Cost Breakdown */}
+        <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800 rounded-xl">
+          <CardContent className="px-8 py-8">
+            <div className="space-y-6">
+              <div className="text-center">
+                <h3 className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                  Monthly Cost Breakdown
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Detailed analysis of operational expenses
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="space-y-4">
+                  <h4 className="text-sm font-medium text-neutral-700 dark:text-neutral-300 uppercase tracking-wide">
+                    Compute Costs
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center py-2">
+                      <span className="text-sm text-muted-foreground">GPU Instances</span>
+                      <span className="text-sm font-medium">$1,847</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2">
+                      <span className="text-sm text-muted-foreground">CPU Processing</span>
+                      <span className="text-sm font-medium">$423</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2">
+                      <span className="text-sm text-muted-foreground">Memory Usage</span>
+                      <span className="text-sm font-medium">$287</span>
+                    </div>
+                    <div className="border-t pt-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">Subtotal</span>
+                        <span className="text-sm font-semibold">$2,557</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
