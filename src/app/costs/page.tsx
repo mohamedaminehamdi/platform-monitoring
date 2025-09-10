@@ -277,3 +277,84 @@ export default function CostsPage() {
                   </div>
                 </div>
 
+                <div className="space-y-4">
+                  <h4 className="text-sm font-medium text-neutral-700 dark:text-neutral-300 uppercase tracking-wide">
+                    Infrastructure
+                  </h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between items-center py-2">
+                      <span className="text-sm text-muted-foreground">Storage</span>
+                      <span className="text-sm font-medium">$156</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2">
+                      <span className="text-sm text-muted-foreground">Network Transfer</span>
+                      <span className="text-sm font-medium">$89</span>
+                    </div>
+                    <div className="flex justify-between items-center py-2">
+                      <span className="text-sm text-muted-foreground">Monitoring</span>
+                      <span className="text-sm font-medium">$45</span>
+                    </div>
+                    <div className="border-t pt-2">
+                      <div className="flex justify-between items-center">
+                        <span className="text-sm font-medium">Subtotal</span>
+                        <span className="text-sm font-semibold">$290</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-t pt-4">
+                <div className="flex justify-between items-center">
+                  <span className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                    Total Monthly Cost
+                  </span>
+                  <span className="text-2xl font-bold text-[#7e1b6f]">
+                    $2,847
+                  </span>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Live Cost Estimation Example */}
+        <div className="space-y-4">
+          <h2 className="text-xl font-semibold text-neutral-900 dark:text-neutral-100">
+            Live Cost Estimation
+          </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <CostEstimationCard
+              title="Current Production Workload"
+              usage={{
+                gpuCount: 2,
+                gpuHours: 24,
+                cpuHours: 48,
+                memoryGB: 128,
+                storageGB: 500,
+                networkGB: 100,
+                duration: 24,
+                requests: 50000,
+                tokensProcessed: 2500000
+              }}
+            />
+            <CostEstimationCard
+              title="High-Scale Enterprise"
+              usage={{
+                gpuCount: 8,
+                gpuHours: 192,
+                cpuHours: 384,
+                memoryGB: 512,
+                storageGB: 2000,
+                networkGB: 1000,
+                duration: 24,
+                requests: 500000,
+                tokensProcessed: 25000000
+              }}
+            />
+          </div>
+        </div>
+      </div>
+    </DashboardLayout>
+  )
+}
