@@ -405,3 +405,51 @@ export default function CostCalculatorPage() {
                     </div>
                   )}
 
+                  <p className="text-sm text-green-700 dark:text-green-300 text-center">
+                    {roi.explanation}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Cost Optimization Tips */}
+        <Card className="bg-gradient-to-br from-yellow-50 to-yellow-100 dark:from-yellow-950 dark:to-yellow-900 border-yellow-200 dark:border-yellow-800">
+          <CardHeader className="px-6 py-4">
+            <CardTitle className="text-lg font-semibold text-yellow-800 dark:text-yellow-200 flex items-center space-x-2">
+              <Lightbulb className="h-5 w-5" />
+              <span>Cost Optimization Tips</span>
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="px-6 py-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="space-y-3">
+                <h4 className="font-medium text-yellow-800 dark:text-yellow-200">
+                  Resource Optimization
+                </h4>
+                <ul className="space-y-2 text-sm text-yellow-700 dark:text-yellow-300">
+                  <li>• Right-size GPU instances based on actual usage</li>
+                  <li>• Use auto-scaling to handle variable workloads</li>
+                  <li>• Implement request batching for better throughput</li>
+                  <li>• Monitor and optimize memory usage patterns</li>
+                </ul>
+              </div>
+              <div className="space-y-3">
+                <h4 className="font-medium text-yellow-800 dark:text-yellow-200">
+                  Cost Management
+                </h4>
+                <ul className="space-y-2 text-sm text-yellow-700 dark:text-yellow-300">
+                  <li>• Set up cost alerts and budgets</li>
+                  <li>• Use spot instances for non-critical workloads</li>
+                  <li>• Implement caching to reduce API calls</li>
+                  <li>• Regular cost reviews and optimization</li>
+                </ul>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </DashboardLayout>
+  )
+}
