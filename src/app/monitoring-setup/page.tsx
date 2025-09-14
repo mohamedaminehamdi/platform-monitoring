@@ -243,3 +243,227 @@ scrape_configs:
         - 'worker-3:9090'
     scrape_interval: 30s
     
+  - job_name: 'node-exporter'
+    static_configs:
+      - targets: ['localhost:9100']`
+
+  const alertRules = `groups:
+- name: decentai.rules
+  rules:
+  - alert: HighLatency
+    expr: histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m])) > 0.5
+    for: 2m
+    labels:
+      severity: warning
+      service: decentai-api
+    annotations:
+      summary: "High latency detected"
+      description: "95th percentile latency is above 500ms for 2 minutes"
+
+  - alert: HighErrorRate
+    expr: rate(http_requests_total{status=~"5.."}[5m]) > 0.1
+    for: 1m
+    labels:
+      severity: critical
+      service: decentai-api
+    annotations:
+      summary: "High error rate detected"
+      description: "Error rate is above 10% for 1 minute"
+
+  - alert: HighCPUUsage
+    expr: cpu_usage_percent > 80
+    for: 5m
+    labels:
+      severity: warning
+      service: decentai-workers
+    annotations:
+      summary: "High CPU usage"
+      description: "CPU usage is above 80% for 5 minutes"`
+
+  const copyToClipboard = (text: string) => {
+    navigator.clipboard.writeText(text)
+  }
+
+  return (
+    <DashboardLayout 
+      title="Monitoring Setup" 
+      breadcrumbs={[{ label: "System" }, { label: "Monitoring Setup" }]}
+    >
+      <div className="space-y-8">
+        {/* Overview Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Card className="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-blue-900 border-blue-200 dark:border-blue-800">
+            <CardContent className="px-6 py-8 text-center">
+              <div className="space-y-3">
+                <div className="h-12 w-12 rounded-full bg-blue-500 mx-auto flex items-center justify-center">
+                  <Cloud className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <p className="text-lg font-semibold text-blue-800 dark:text-blue-200">
+                    AWS CloudWatch
+                  </p>
+                  <p className="text-sm text-blue-700 dark:text-blue-300">
+                    Cloud monitoring & alerting
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-950 dark:to-purple-900 border-purple-200 dark:border-purple-800">
+            <CardContent className="px-6 py-8 text-center">
+              <div className="space-y-3">
+                <div className="h-12 w-12 rounded-full bg-purple-500 mx-auto flex items-center justify-center">
+                  <Activity className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <p className="text-lg font-semibold text-purple-800 dark:text-purple-200">
+                    Prometheus
+                  </p>
+                  <p className="text-sm text-purple-700 dark:text-purple-300">
+                    Metrics collection & storage
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-950 dark:to-green-900 border-green-200 dark:border-green-800">
+            <CardContent className="px-6 py-8 text-center">
+              <div className="space-y-3">
+                <div className="h-12 w-12 rounded-full bg-green-500 mx-auto flex items-center justify-center">
+                  <Monitor className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <p className="text-lg font-semibold text-green-800 dark:text-green-200">
+                    Grafana
+                  </p>
+                  <p className="text-sm text-green-700 dark:text-green-300">
+                    Visualization & dashboards
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Alert Status Indicators */}
+        <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+          <CardHeader className="px-6 py-4">
+            <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+              Alert Status Indicators
+            </CardTitle>
+            <p className="text-sm text-muted-foreground">
+              Visual indicators for monitoring alerts with subtle but clear styling
+            </p>
+          </CardHeader>
+          <CardContent className="px-6 py-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="flex items-center space-x-3 p-4 bg-yellow-50 dark:bg-yellow-950/30 rounded-lg border border-yellow-200 dark:border-yellow-800/50">
+                <AlertTriangle className="h-5 w-5 text-yellow-600 dark:text-yellow-400" />
+                <div>
+                  <p className="font-medium text-yellow-800 dark:text-yellow-200">Warning</p>
+                  <p className="text-sm text-yellow-700 dark:text-yellow-300">Requires attention</p>
+                </div>
+                <Badge variant="outline" className="text-yellow-700 border-yellow-300 bg-yellow-100 dark:text-yellow-300 dark:border-yellow-600 dark:bg-yellow-900/50">
+                  #f59e0b
+                </Badge>
+              </div>
+
+              <div className="flex items-center space-x-3 p-4 bg-red-50 dark:bg-red-950/30 rounded-lg border border-red-200 dark:border-red-800/50">
+                <AlertTriangle className="h-5 w-5 text-red-600 dark:text-red-400" />
+                <div>
+                  <p className="font-medium text-red-800 dark:text-red-200">Critical</p>
+                  <p className="text-sm text-red-700 dark:text-red-300">Immediate action required</p>
+                </div>
+                <Badge variant="outline" className="text-red-700 border-red-300 bg-red-100 dark:text-red-300 dark:border-red-600 dark:bg-red-900/50">
+                  #ef4444
+                </Badge>
+              </div>
+
+              <div className="flex items-center space-x-3 p-4 bg-green-50 dark:bg-green-950/30 rounded-lg border border-green-200 dark:border-green-800/50">
+                <CheckCircle className="h-5 w-5 text-green-600 dark:text-green-400" />
+                <div>
+                  <p className="font-medium text-green-800 dark:text-green-200">Healthy</p>
+                  <p className="text-sm text-green-700 dark:text-green-300">All systems normal</p>
+                </div>
+                <Badge variant="outline" className="text-green-700 border-green-300 bg-green-100 dark:text-green-300 dark:border-green-600 dark:bg-green-900/50">
+                  #10b981
+                </Badge>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* AWS CloudWatch Configuration */}
+        <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+          <CardHeader className="px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 flex items-center space-x-2">
+                  <Cloud className="h-5 w-5 text-blue-600" />
+                  <span>AWS CloudWatch Dashboard Configuration</span>
+                </CardTitle>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Neutral background with thin grid lines and minimal color palette
+                </p>
+              </div>
+              <div className="flex space-x-2">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => copyToClipboard(cloudwatchConfig)}
+                >
+                  <Copy className="h-4 w-4 mr-2" />
+                  Copy
+                </Button>
+                <Button variant="outline" size="sm">
+                  <Download className="h-4 w-4 mr-2" />
+                  Export
+                </Button>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="px-6 py-4">
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div className="space-y-3">
+                  <h4 className="font-medium text-neutral-900 dark:text-neutral-100">Styling Features</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center space-x-2">
+                      <div className="w-3 h-3 rounded-full bg-neutral-100 border border-neutral-300"></div>
+                      <span>Neutral background (#fafafa)</span>
+                    </li>
+                    <li className="flex items-center space-x-2">
+                      <div className="w-3 h-1 bg-neutral-300"></div>
+                      <span>Thin grid lines (#e5e7eb, 1px)</span>
+                    </li>
+                    <li className="flex items-center space-x-2">
+                      <div className="w-3 h-3 rounded-full bg-[#7e1b6f]"></div>
+                      <span>Purple for current system (#7e1b6f)</span>
+                    </li>
+                    <li className="flex items-center space-x-2">
+                      <div className="w-3 h-3 rounded-full bg-[#9ca3af]"></div>
+                      <span>Gray for OpenAI baseline (#9ca3af)</span>
+                    </li>
+                  </ul>
+                </div>
+                <div className="space-y-3">
+                  <h4 className="font-medium text-neutral-900 dark:text-neutral-100">Alert Colors</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li className="flex items-center space-x-2">
+                      <div className="w-3 h-3 rounded-full bg-[#f59e0b]"></div>
+                      <span>Warning alerts (#f59e0b)</span>
+                    </li>
+                    <li className="flex items-center space-x-2">
+                      <div className="w-3 h-3 rounded-full bg-[#ef4444]"></div>
+                      <span>Critical alerts (#ef4444)</span>
+                    </li>
+                    <li className="flex items-center space-x-2">
+                      <div className="w-3 h-3 rounded-full bg-[#10b981]"></div>
+                      <span>Success status (#10b981)</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
