@@ -467,3 +467,130 @@ scrape_configs:
                 </div>
               </div>
               
+              <div className="bg-neutral-50 dark:bg-neutral-900 rounded-lg p-4 overflow-x-auto">
+                <pre className="text-sm text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap">
+                  {cloudwatchConfig}
+                </pre>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Grafana Theme Configuration */}
+        <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+          <CardHeader className="px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+            <div className="flex items-center justify-between">
+              <div>
+                <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 flex items-center space-x-2">
+                  <Monitor className="h-5 w-5 text-green-600" />
+                  <span>Grafana Light Theme Configuration</span>
+                </CardTitle>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Clean panel borders, muted backgrounds, and legible typography
+                </p>
+              </div>
+              <div className="flex space-x-2">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => copyToClipboard(grafanaTheme)}
+                >
+                  <Copy className="h-4 w-4 mr-2" />
+                  Copy
+                </Button>
+                <Button variant="outline" size="sm">
+                  <ExternalLink className="h-4 w-4 mr-2" />
+                  Import to Grafana
+                </Button>
+              </div>
+            </div>
+          </CardHeader>
+          <CardContent className="px-6 py-4">
+            <div className="space-y-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div className="space-y-3">
+                  <h4 className="font-medium text-neutral-900 dark:text-neutral-100">Design Principles</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li>• Simple, clean panel borders</li>
+                    <li>• Muted background shades for charts</li>
+                    <li>• No unnecessary gradients</li>
+                    <li>• Consistent color palette</li>
+                    <li>• Smooth line interpolation</li>
+                  </ul>
+                </div>
+                <div className="space-y-3">
+                  <h4 className="font-medium text-neutral-900 dark:text-neutral-100">Typography</h4>
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    <li>• Font Family: Roboto, Arial, sans-serif</li>
+                    <li>• Labels: 14px</li>
+                    <li>• Panel Titles: 18px</li>
+                    <li>• Legends: 14px</li>
+                    <li>• Optimized for readability</li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div className="bg-neutral-50 dark:bg-neutral-900 rounded-lg p-4 overflow-x-auto">
+                <pre className="text-sm text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap">
+                  {grafanaTheme}
+                </pre>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Prometheus Configuration */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+            <CardHeader className="px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 flex items-center space-x-2">
+                  <Activity className="h-5 w-5 text-purple-600" />
+                  <span>Prometheus Configuration</span>
+                </CardTitle>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => copyToClipboard(prometheusConfig)}
+                >
+                  <Copy className="h-4 w-4 mr-2" />
+                  Copy
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent className="px-6 py-4">
+              <div className="bg-neutral-50 dark:bg-neutral-900 rounded-lg p-4 overflow-x-auto">
+                <pre className="text-xs text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap">
+                  {prometheusConfig}
+                </pre>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+            <CardHeader className="px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+              <div className="flex items-center justify-between">
+                <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 flex items-center space-x-2">
+                  <Settings className="h-5 w-5 text-orange-600" />
+                  <span>Alert Rules</span>
+                </CardTitle>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => copyToClipboard(alertRules)}
+                >
+                  <Copy className="h-4 w-4 mr-2" />
+                  Copy
+                </Button>
+              </div>
+            </CardHeader>
+            <CardContent className="px-6 py-4">
+              <div className="bg-neutral-50 dark:bg-neutral-900 rounded-lg p-4 overflow-x-auto">
+                <pre className="text-xs text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap">
+                  {alertRules}
+                </pre>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
