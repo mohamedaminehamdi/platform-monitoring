@@ -594,3 +594,60 @@ scrape_configs:
           </Card>
         </div>
 
+        {/* Quick Setup Guide */}
+        <Card className="bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800">
+          <CardHeader className="px-6 py-4">
+            <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+              Quick Setup Guide
+            </CardTitle>
+            <p className="text-sm text-muted-foreground">
+              Step-by-step instructions for implementing the monitoring stack
+            </p>
+          </CardHeader>
+          <CardContent className="px-6 py-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="space-y-3">
+                <div className="flex items-center space-x-2">
+                  <div className="w-6 h-6 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-400 text-sm font-medium flex items-center justify-center">1</div>
+                  <h4 className="font-medium text-neutral-900 dark:text-neutral-100">AWS CloudWatch</h4>
+                </div>
+                <ul className="space-y-1 text-sm text-muted-foreground ml-8">
+                  <li>• Copy the dashboard configuration</li>
+                  <li>• Import into CloudWatch console</li>
+                  <li>• Configure metric sources</li>
+                  <li>• Set up alarm thresholds</li>
+                </ul>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center space-x-2">
+                  <div className="w-6 h-6 rounded-full bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-400 text-sm font-medium flex items-center justify-center">2</div>
+                  <h4 className="font-medium text-neutral-900 dark:text-neutral-100">Prometheus</h4>
+                </div>
+                <ul className="space-y-1 text-sm text-muted-foreground ml-8">
+                  <li>• Deploy Prometheus server</li>
+                  <li>• Apply configuration file</li>
+                  <li>• Configure service discovery</li>
+                  <li>• Set up alert rules</li>
+                </ul>
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center space-x-2">
+                  <div className="w-6 h-6 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 text-sm font-medium flex items-center justify-center">3</div>
+                  <h4 className="font-medium text-neutral-900 dark:text-neutral-100">Grafana</h4>
+                </div>
+                <ul className="space-y-1 text-sm text-muted-foreground ml-8">
+                  <li>• Install Grafana instance</li>
+                  <li>• Import dashboard JSON</li>
+                  <li>• Connect Prometheus data source</li>
+                  <li>• Apply custom theme</li>
+                </ul>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </DashboardLayout>
+  )
+}
