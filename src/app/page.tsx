@@ -176,3 +176,49 @@ export default function DashboardPage() {
           </Card>
         </div>
 
+        {/* System Status */}
+        <Card className="px-4 sm:px-6 py-4 bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800 rounded-xl card-hover">
+          <CardHeader className="p-0 pb-4">
+            <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+              System Status
+            </CardTitle>
+            <p className="text-sm text-neutral-600 dark:text-neutral-400">
+              Current status of all system components
+            </p>
+          </CardHeader>
+          <CardContent className="p-0">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="flex items-center justify-between p-4 bg-neutral-50 dark:bg-neutral-900 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <Activity className="h-5 w-5 text-green-600 dark:text-green-400" />
+                  <span className="font-medium text-neutral-900 dark:text-neutral-100">API Gateway</span>
+                </div>
+                <span className="px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300 bg-green-100 dark:bg-green-900 rounded-full">
+                  Healthy
+                </span>
+              </div>
+              <div className="flex items-center justify-between p-4 bg-neutral-50 dark:bg-neutral-900 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <Server className="h-5 w-5 text-green-600 dark:text-green-400" />
+                  <span className="font-medium text-neutral-900 dark:text-neutral-100">Database</span>
+                </div>
+                <span className="px-2 py-1 text-xs font-medium text-green-700 dark:text-green-300 bg-green-100 dark:bg-green-900 rounded-full">
+                  Healthy
+                </span>
+              </div>
+              <div className="flex items-center justify-between p-4 bg-neutral-50 dark:bg-neutral-900 rounded-lg">
+                <div className="flex items-center space-x-3">
+                  <Zap className="h-5 w-5 text-yellow-600 dark:text-yellow-400" />
+                  <span className="font-medium text-neutral-900 dark:text-neutral-100">ML Pipeline</span>
+                </div>
+                <span className="px-2 py-1 text-xs font-medium text-yellow-700 dark:text-yellow-300 bg-yellow-100 dark:bg-yellow-900 rounded-full">
+                  Warning
+                </span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+    </div>
+    </DashboardLayout>
+  )
+}
