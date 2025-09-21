@@ -78,3 +78,189 @@ export default function PerformancePage() {
     },
   ]
 
+  return (
+    <DashboardLayout 
+      title="Performance Metrics" 
+      breadcrumbs={[{ label: "Analytics", href: "/analytics" }, { label: "Performance" }]}
+    >
+      <div className="space-y-6">
+        {/* Performance Metrics Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          {performanceMetrics.slice(0, 4).map((metric) => (
+            <Card 
+              key={metric.title} 
+              className="relative overflow-hidden bg-gradient-to-br from-white to-neutral-50 dark:from-neutral-950 dark:to-neutral-900 shadow-sm border-neutral-200 dark:border-neutral-800 rounded-lg"
+            >
+              <CardContent className="px-6 py-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-muted-foreground">
+                      {metric.title}
+                    </p>
+                    <p className="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mt-2">
+                      {metric.value}
+                    </p>
+                    <p className="text-sm text-muted-foreground mt-1">
+                      {metric.subtitle}
+                    </p>
+                    <p className={`text-sm mt-2 ${
+                      metric.changeType === "positive" 
+                        ? "text-green-600 dark:text-green-400" 
+                        : metric.changeType === "negative"
+                        ? "text-red-600 dark:text-red-400"
+                        : "text-neutral-600 dark:text-neutral-400"
+                    }`}>
+                      {metric.change} from yesterday
+                    </p>
+                  </div>
+                  <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-blue-900 flex items-center justify-center">
+                    <metric.icon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        {/* Uptime Card - Full Width */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+          <Card className="relative overflow-hidden bg-gradient-to-br from-white to-neutral-50 dark:from-neutral-950 dark:to-neutral-900 shadow-sm border-neutral-200 dark:border-neutral-800 rounded-lg">
+            <CardContent className="px-6 py-4">
+              <div className="flex items-center justify-between">
+                <div className="flex-1">
+                  <p className="text-sm font-medium text-muted-foreground">
+                    {performanceMetrics[4].title}
+                  </p>
+                  <p className="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mt-2">
+                    {performanceMetrics[4].value}
+                  </p>
+                  <p className="text-sm text-muted-foreground mt-1">
+                    {performanceMetrics[4].subtitle}
+                  </p>
+                  <p className="text-sm text-green-600 dark:text-green-400 mt-2">
+                    {performanceMetrics[4].change} from last month
+                  </p>
+                </div>
+                <div className="h-12 w-12 rounded-lg bg-gradient-to-br from-green-50 to-green-100 dark:from-green-950 dark:to-green-900 flex items-center justify-center">
+                  <Server className="h-6 w-6 text-green-600 dark:text-green-400" />
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Charts Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Latency Trends Line Chart */}
+          <Card className="px-6 py-4 bg-gradient-to-br from-white to-neutral-50 dark:from-neutral-950 dark:to-neutral-900 shadow-sm border-neutral-200 dark:border-neutral-800 rounded-lg">
+            <CardHeader className="p-0 pb-4">
+              <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                Latency Trends
+              </CardTitle>
+              <p className="text-sm text-muted-foreground">
+                Average response time over the last 24 hours
+              </p>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="h-80">
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={latencyData}>
+                    <CartesianGrid 
+                      strokeDasharray="3 3" 
+                      stroke="#e5e7eb" 
+                      className="dark:stroke-neutral-700"
+                    />
+                    <XAxis 
+                      dataKey="time" 
+                      stroke="#6b7280"
+                      fontSize={12}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <YAxis 
+                      stroke="#6b7280"
+                      fontSize={12}
+                      tickLine={false}
+                      axisLine={false}
+                      tickFormatter={(value) => `${value}ms`}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: 'var(--background)',
+                        border: '1px solid var(--border)',
+                        borderRadius: '8px',
+                        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+                        color: 'var(--foreground)'
+                      }}
+                      labelFormatter={(label) => `Time: ${label}`}
+                      formatter={(value: any) => [`${value}ms`, 'Latency']}
+                    />
+                    <Line 
+                      type="monotone" 
+                      dataKey="latency" 
+                      stroke="#7e1b6f" 
+                      strokeWidth={3}
+                      dot={{ fill: '#7e1b6f', strokeWidth: 2, r: 4 }}
+                      activeDot={{ r: 6, stroke: '#7e1b6f', strokeWidth: 2 }}
+                    />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Request Counts Bar Chart */}
+          <Card className="px-6 py-4 bg-gradient-to-br from-white to-neutral-50 dark:from-neutral-950 dark:to-neutral-900 shadow-sm border-neutral-200 dark:border-neutral-800 rounded-lg">
+            <CardHeader className="p-0 pb-4">
+              <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+                Requests per Model
+              </CardTitle>
+              <p className="text-sm text-muted-foreground">
+                Request distribution across AI models (last 24h)
+              </p>
+            </CardHeader>
+            <CardContent className="p-0">
+              <div className="h-80">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={modelRequestData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                    <CartesianGrid 
+                      strokeDasharray="3 3" 
+                      stroke="#e5e7eb" 
+                      className="dark:stroke-neutral-700"
+                    />
+                    <XAxis 
+                      dataKey="model" 
+                      stroke="#6b7280"
+                      fontSize={12}
+                      tickLine={false}
+                      axisLine={false}
+                    />
+                    <YAxis 
+                      stroke="#6b7280"
+                      fontSize={12}
+                      tickLine={false}
+                      axisLine={false}
+                      tickFormatter={(value) => `${(value / 1000).toFixed(0)}k`}
+                    />
+                    <Tooltip
+                      contentStyle={{
+                        backgroundColor: 'var(--background)',
+                        border: '1px solid var(--border)',
+                        borderRadius: '8px',
+                        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)',
+                        color: 'var(--foreground)'
+                      }}
+                      formatter={(value: any) => [value.toLocaleString(), 'Requests']}
+                    />
+                    <Bar 
+                      dataKey="requests" 
+                      fill="#7e1b6f"
+                      radius={[4, 4, 0, 0]}
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
