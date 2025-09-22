@@ -264,3 +264,51 @@ export default function PerformancePage() {
           </Card>
         </div>
 
+        {/* Additional Performance Insights */}
+        <Card className="px-6 py-4 bg-gradient-to-br from-white to-neutral-50 dark:from-neutral-950 dark:to-neutral-900 shadow-sm border-neutral-200 dark:border-neutral-800 rounded-lg">
+          <CardHeader className="p-0 pb-4">
+            <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100">
+              Performance Insights
+            </CardTitle>
+            <p className="text-sm text-muted-foreground">
+              Key performance indicators and recommendations
+            </p>
+          </CardHeader>
+          <CardContent className="p-0">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="p-4 bg-green-50 dark:bg-green-950 rounded-lg border border-green-200 dark:border-green-800">
+                <div className="flex items-center space-x-2 mb-2">
+                  <div className="h-2 w-2 bg-green-500 rounded-full"></div>
+                  <span className="text-sm font-medium text-green-800 dark:text-green-200">Excellent</span>
+                </div>
+                <p className="text-sm text-green-700 dark:text-green-300">
+                  Response times are 15% better than industry average
+                </p>
+              </div>
+              
+              <div className="p-4 bg-yellow-50 dark:bg-yellow-950 rounded-lg border border-yellow-200 dark:border-yellow-800">
+                <div className="flex items-center space-x-2 mb-2">
+                  <div className="h-2 w-2 bg-yellow-500 rounded-full"></div>
+                  <span className="text-sm font-medium text-yellow-800 dark:text-yellow-200">Monitor</span>
+                </div>
+                <p className="text-sm text-yellow-700 dark:text-yellow-300">
+                  GPU utilization approaching 70% threshold
+                </p>
+              </div>
+              
+              <div className="p-4 bg-blue-50 dark:bg-blue-950 rounded-lg border border-blue-200 dark:border-blue-800">
+                <div className="flex items-center space-x-2 mb-2">
+                  <div className="h-2 w-2 bg-blue-500 rounded-full"></div>
+                  <span className="text-sm font-medium text-blue-800 dark:text-blue-200">Optimize</span>
+                </div>
+                <p className="text-sm text-blue-700 dark:text-blue-300">
+                  Consider load balancing for GPT-4 requests
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </DashboardLayout>
+  )
+}
