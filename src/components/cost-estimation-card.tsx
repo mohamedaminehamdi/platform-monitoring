@@ -184,3 +184,70 @@ export function CostEstimationCard({
               </div>
             )}
             
+            {costBreakdown.infrastructureCost > 0 && (
+              <div className="text-center p-3 bg-neutral-50 dark:bg-neutral-900 rounded-lg">
+                <DollarSign className="h-5 w-5 text-neutral-600 dark:text-neutral-400 mx-auto mb-1" />
+                <p className="text-xs text-neutral-700 dark:text-neutral-300 font-medium">Infrastructure</p>
+                <p className="text-sm font-bold text-neutral-800 dark:text-neutral-200">
+                  {formatCurrency(costBreakdown.infrastructureCost)}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
+interface TokenCostCardProps {
+  modelType: 'gpt4-turbo' | 'claude3-opus' | 'gemini-pro' | 'llama2-70b'
+  tokens: number
+  title?: string
+  className?: string
+}
+
+export function TokenCostCard({ 
+  modelType, 
+  tokens, 
+  title,
+  className = ""
+}: TokenCostCardProps) {
+  const decentAICost = calculateTokenCost(modelType, tokens, true)
+  const competitorCost = calculateTokenCost(modelType, tokens, false)
+  
+  const savings = competitorCost.cost - decentAICost.cost
+  const savingsPercentage = (savings / competitorCost.cost) * 100
+
+  return (
+    <Card className={`bg-white dark:bg-neutral-950 shadow-sm border-neutral-200 dark:border-neutral-800 rounded-xl card-hover ${className}`}>
+      <CardHeader className="px-6 py-4 border-b border-neutral-200 dark:border-neutral-800">
+        <CardTitle className="text-lg font-semibold text-neutral-900 dark:text-neutral-100 flex items-center space-x-2">
+          <Zap className="h-5 w-5 text-purple-600" />
+          <span>{title || `${modelType.toUpperCase()} Token Cost`}</span>
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="px-6 py-6">
+        <div className="space-y-6">
+          {/* Main Cost Display */}
+          <div className="text-center space-y-2">
+            <div className="text-responsive-4xl font-bold text-neutral-900 dark:text-neutral-100">
+              {formatCurrency(decentAICost.cost, 4)}
+            </div>
+            <p className="text-sm text-muted-foreground max-w-md mx-auto">
+              {decentAICost.explanation}
+            </p>
+          </div>
+
+          {/* Comparison */}
+          <div className="space-y-3 p-4 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-950 dark:to-green-900 rounded-lg border border-green-200 dark:border-green-800">
+            <div className="flex items-center justify-between">
+              <h4 className="text-sm font-medium text-green-800 dark:text-green-200">
+                Cost Comparison
+              </h4>
+              <Badge variant="outline" className="text-green-700 border-green-300 bg-green-100 dark:text-green-300 dark:border-green-600 dark:bg-green-900/50">
+                <TrendingDown className="h-3 w-3 mr-1" />
+                {savingsPercentage.toFixed(1)}% savings
+              </Badge>
+            </div>
+            
