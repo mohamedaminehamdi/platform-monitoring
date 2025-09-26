@@ -251,3 +251,38 @@ export function TokenCostCard({
               </Badge>
             </div>
             
+            <div className="grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <p className="text-green-700 dark:text-green-300 font-medium">
+                  DecentAI
+                </p>
+                <p className="text-lg font-bold text-green-800 dark:text-green-200">
+                  {formatCurrency(decentAICost.cost, 4)}
+                </p>
+              </div>
+              <div>
+                <p className="text-green-700 dark:text-green-300 font-medium">
+                  Industry Standard
+                </p>
+                <p className="text-lg font-bold text-green-800 dark:text-green-200">
+                  {formatCurrency(competitorCost.cost, 4)}
+                </p>
+              </div>
+            </div>
+            
+            <div className="pt-2 border-t border-green-200 dark:border-green-700">
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-green-700 dark:text-green-300">
+                  You Save
+                </span>
+                <span className="text-lg font-bold text-green-800 dark:text-green-200">
+                  {formatCurrency(savings, 4)}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
