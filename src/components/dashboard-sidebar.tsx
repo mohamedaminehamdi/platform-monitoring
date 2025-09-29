@@ -91,3 +91,49 @@ const navigation = [
   },
 ]
 
+export function DashboardSidebar() {
+  const pathname = usePathname()
+
+  return (
+    <div className="flex h-full w-64 flex-col bg-neutral-50 dark:bg-neutral-900 border-r border-neutral-200 dark:border-neutral-800">
+      {/* Logo/Brand */}
+      <div className="flex h-16 items-center px-6 border-b border-neutral-200 dark:border-neutral-800">
+        <div className="flex items-center space-x-2">
+          <div className="h-8 w-8 rounded-lg bg-blue-600 flex items-center justify-center">
+            <Zap className="h-5 w-5 text-white" />
+          </div>
+          <span className="font-semibold text-lg text-neutral-900 dark:text-neutral-100">
+            DecentAI
+          </span>
+        </div>
+      </div>
+
+      {/* Navigation */}
+      <nav className="flex-1 px-4 py-4 space-y-1">
+        {navigation.map((item) => {
+          const isActive = pathname === item.href
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={cn(
+                "group flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-all duration-200 ease-in-out",
+                isActive
+                  ? "bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300 shadow-sm"
+                  : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100"
+              )}
+            >
+              <item.icon
+                className={cn(
+                  "mr-3 h-5 w-5 transition-colors",
+                  isActive
+                    ? "text-blue-600 dark:text-blue-400"
+                    : "text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-700 dark:group-hover:text-neutral-300"
+                )}
+              />
+              {item.name}
+            </Link>
+          )
+        })}
+      </nav>
+
