@@ -138,3 +138,65 @@ export function calculateCost(
     breakdown.push(`Infrastructure overhead @ $${costs.baseInfrastructure.pricePerHour}/hr × ${duration}hrs = $${infrastructureCost.toFixed(2)}`)
   }
 
+  // Generate main explanation
+  const mainComponents = []
+  if (gpuCount > 0) mainComponents.push(`${gpuCount} GPU${gpuCount > 1 ? 's' : ''}`)
+  if (cpuHours > 0) mainComponents.push(`CPU`)
+  if (memoryGB > 0) mainComponents.push(`${memoryGB}GB RAM`)
+  if (storageGB > 0) mainComponents.push(`${storageGB}GB storage`)
+
+  const explanation = `Based on ${mainComponents.join(', ')} for ${duration} hour${duration !== 1 ? 's' : ''}, total estimated cost: $${total.toFixed(2)}`
+
+  // Calculate OpenAI comparison if tokens are provided
+  let comparison
+  if (tokensProcessed > 0) {
+    const openAICost = (tokensProcessed / 1000) * OPENAI_COSTS.gpt4Turbo // Using GPT-4 Turbo as baseline
+    const savings = openAICost - total
+    const savingsPercentage = (savings / openAICost) * 100
+
+    comparison = {
+      openAICost,
+      savings,
+      savingsPercentage
+    }
+  }
+
+  return {
+    gpuCost,
+    cpuCost,
+    memoryCost,
+    storageCost,
+    networkCost,
+    infrastructureCost,
+    total,
+    explanation,
+    breakdown,
+    comparison
+  }
+}
+
+/**
+ * Calculate cost per token for different models
+ */
+export function calculateTokenCost(
+  modelType: 'gpt4-turbo' | 'claude3-opus' | 'gemini-pro' | 'llama2-70b',
+  tokens: number,
+  isDecentAI: boolean = true
+): { cost: number; explanation: string; comparison?: { competitor: number; savings: number } } {
+  const decentAIPricing = {
+    'gpt4-turbo': 0.0085,
+    'claude3-opus': 0.015,
+    'gemini-pro': 0.005,
+    'llama2-70b': 0.0035
+  }
+
+  const competitorPricing = {
+    'gpt4-turbo': 0.03,
+    'claude3-opus': 0.075,
+    'gemini-pro': 0.0125,
+    'llama2-70b': 0.008
+  }
+
+  const pricePerK = isDecentAI ? decentAIPricing[modelType] : competitorPricing[modelType]
+  const cost = (tokens / 1000) * pricePerK
+
