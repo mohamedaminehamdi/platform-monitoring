@@ -200,3 +200,123 @@ export function calculateTokenCost(
   const pricePerK = isDecentAI ? decentAIPricing[modelType] : competitorPricing[modelType]
   const cost = (tokens / 1000) * pricePerK
 
+  const explanation = `${tokens.toLocaleString()} tokens × $${pricePerK}/1K tokens = $${cost.toFixed(4)}`
+
+  let comparison
+  if (isDecentAI) {
+    const competitorCost = (tokens / 1000) * competitorPricing[modelType]
+    const savings = competitorCost - cost
+    comparison = {
+      competitor: competitorCost,
+      savings
+    }
+  }
+
+  return {
+    cost,
+    explanation,
+    comparison
+  }
+}
+
+/**
+ * Estimate costs for different workload scenarios
+ */
+export function getScenarioCosts() {
+  const scenarios = [
+    {
+      name: 'Light Development',
+      description: 'Small-scale testing and development',
+      usage: {
+        gpuCount: 1,
+        gpuHours: 8,
+        cpuHours: 16,
+        memoryGB: 32,
+        storageGB: 100,
+        networkGB: 10,
+        duration: 8,
+        requests: 1000,
+        tokensProcessed: 50000
+      }
+    },
+    {
+      name: 'Production Workload',
+      description: 'Standard production deployment',
+      usage: {
+        gpuCount: 2,
+        gpuHours: 48,
+        cpuHours: 96,
+        memoryGB: 128,
+        storageGB: 500,
+        networkGB: 100,
+        duration: 24,
+        requests: 50000,
+        tokensProcessed: 2500000
+      }
+    },
+    {
+      name: 'High-Scale Enterprise',
+      description: 'Large enterprise deployment',
+      usage: {
+        gpuCount: 8,
+        gpuHours: 192,
+        cpuHours: 384,
+        memoryGB: 512,
+        storageGB: 2000,
+        networkGB: 1000,
+        duration: 24,
+        requests: 500000,
+        tokensProcessed: 25000000
+      }
+    }
+  ]
+
+  return scenarios.map(scenario => ({
+    ...scenario,
+    cost: calculateCost(scenario.usage)
+  }))
+}
+
+/**
+ * Format currency for display
+ */
+export function formatCurrency(amount: number, precision: number = 2): string {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: precision,
+    maximumFractionDigits: precision
+  }).format(amount)
+}
+
+/**
+ * Calculate ROI for switching to DecentAI
+ */
+export function calculateROI(
+  currentMonthlyCost: number,
+  decentAIMonthlyCost: number,
+  implementationCost: number = 0
+): {
+  monthlySavings: number
+  annualSavings: number
+  roi: number
+  paybackPeriod: number // months
+  explanation: string
+} {
+  const monthlySavings = currentMonthlyCost - decentAIMonthlyCost
+  const annualSavings = monthlySavings * 12
+  const roi = implementationCost > 0 ? (annualSavings / implementationCost) * 100 : Infinity
+  const paybackPeriod = implementationCost > 0 ? implementationCost / monthlySavings : 0
+
+  const explanation = implementationCost > 0
+    ? `Save $${monthlySavings.toFixed(0)}/month ($${annualSavings.toFixed(0)}/year). ROI: ${roi.toFixed(0)}%, payback in ${paybackPeriod.toFixed(1)} months.`
+    : `Save $${monthlySavings.toFixed(0)}/month ($${annualSavings.toFixed(0)}/year) with immediate positive ROI.`
+
+  return {
+    monthlySavings,
+    annualSavings,
+    roi,
+    paybackPeriod,
+    explanation
+  }
+}
